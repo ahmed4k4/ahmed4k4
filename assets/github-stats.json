@@ -1,0 +1,30 @@
+{
+  "username": "ahmed4k4",
+  "public_repositories": 32,
+  "followers": 3,
+  "stars": 0,
+  "forks": 0,
+  "open_issues_and_pull_requests": 0,
+  "comments_total": 0,
+  "comment_breakdown": {
+    "issue_comments": 0,
+    "pull_request_review_comments": 0,
+    "commit_comments": 0,
+    "comments_total": 0,
+    "comment_records_scanned": 0,
+    "scope": "Comments authored by ahmed4k4 in public repositories owned by ahmed4k4"
+  },
+  "since": "2023",
+  "languages": {
+    "TypeScript": 11,
+    "JavaScript": 4,
+    "Python": 4,
+    "CSS": 2,
+    "PLpgSQL": 1,
+    "C": 2,
+    "PHP": 2,
+    "HTML": 6
+  },
+  "updated": "2026-11-29 01:30 UTC",
+  "comment_metric_note": "Comments authored by ahmed4k4 in public repositories owned by this account; excludes other owners' repositories."
+}
