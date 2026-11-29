@@ -178,9 +178,11 @@ Arabic: Native · English: Intermediate. Training tracks are not described as is
 
 <p align="center"><picture><source media="(max-width: 640px)" srcset="assets/sm/github.svg" /><img src="assets/github.svg" alt="Live public GitHub repository metrics" width="100%" /></picture></p>
 
-Metrics are refreshed twice daily by GitHub Actions using GitHub REST API comment endpoints. The comments figure counts comments authored by `ahmed4k4` across public repositories owned by this account, including issue/PR conversation comments, pull-request review comments and commit comments. It filters by the actual comment author and does not rely on the 300-event public activity feed. Comments made in repositories owned by other accounts are outside this metric.
+Metrics are refreshed twice daily by GitHub Actions. The public comment total is built from paginated GitHub GraphQL user connections for Issue/PR comments, Discussion comments/replies and commit comments, plus the account's paginated pull-request review contributions (inline review comments and written review text). It includes public repositories owned by other accounts and excludes private repositories; it is not limited to the 300-event activity feed.
 
-To activate updates, publish the contents of this `github-profile` folder as the root of the special `ahmed4k4/ahmed4k4` GitHub profile repository, ensure Actions are enabled, then run **Refresh profile statistics** once from the Actions tab. The workflow then refreshes twice daily.
+**Required one-time setup:** create a GitHub classic Personal Access Token with `public_repo` read access, then add it to this profile repository as Actions secret `GH_STATS_TOKEN` (Settings → Secrets and variables → Actions). Do not commit the token to this repository. This token is needed because the built-in `GITHUB_TOKEN` is scoped to this one repository and cannot reliably enumerate the account's public comments in repositories owned by other people. The workflow fails rather than publishing a false zero when the secret or required GraphQL connections are unavailable.
+
+To activate updates, publish the contents of this `github-profile` folder as the root of the special `ahmed4k4/ahmed4k4` GitHub profile repository, ensure Actions are enabled, then run **Refresh profile statistics** once from the Actions tab. The workflow then refreshes twice daily. The `GH_STATS_TOKEN` secret is required for the account-level GraphQL comment connections; the built-in `GITHUB_TOKEN` is used only for the workflow checkout and generated-file commit.
 
 ## Contact
 
