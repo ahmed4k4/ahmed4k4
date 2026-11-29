@@ -54,7 +54,7 @@ Repository: [ahmed4k4/wep_manger](https://github.com/ahmed4k4/wep_manger)
 
 <p align="center"><picture><source media="(max-width: 640px)" srcset="assets/sm/work-lms.svg" /><img src="assets/work-lms.svg" alt="Secure LMS Marketplace" width="100%" /></picture></p>
 
-**Secure LMS Marketplace** · Next.js 15, React 19, Supabase, PostgreSQL, RLS and Cloudflare R2. Multi-instructor roles, course/lesson management, quizzes, assignments, announcements, learner notes, lesson Q&amp;A, certificates and private media access using signed URLs. Payment processing is reserved for a later phase; R2 is storage, not DRM.
+**Secure LMS Marketplace** · Next.js 15, React 19, Supabase, PostgreSQL, RLS and Cloudflare R2. Multi-instructor roles, course/lesson management, quizzes, assignments, announcements, learner notes, lesson Q&amp;A, certificates and DRM-protected lesson playback, private media delivery and signed access flows. Cloudflare R2 is the private object-storage layer; DRM is handled separately in the protected playback flow. Payment processing is reserved for a later phase.
 
 Repository: [ahmed4k4/secure-lms-marketplace](https://github.com/ahmed4k4/secure-lms-marketplace)
 
@@ -178,7 +178,9 @@ Arabic: Native · English: Intermediate. Training tracks are not described as is
 
 <p align="center"><picture><source media="(max-width: 640px)" srcset="assets/sm/github.svg" /><img src="assets/github.svg" alt="Live public GitHub repository metrics" width="100%" /></picture></p>
 
-Metrics are refreshed daily by the included GitHub Actions workflow using public GitHub account data. The recent comment figure counts `IssueCommentEvent` records in the latest public activity events returned by GitHub (up to 300 events); it is not a lifetime comment total.
+Metrics are refreshed twice daily by GitHub Actions using GitHub REST API comment endpoints. The comments figure counts comments authored by `ahmed4k4` across public repositories owned by this account, including issue/PR conversation comments, pull-request review comments and commit comments. It filters by the actual comment author and does not rely on the 300-event public activity feed. Comments made in repositories owned by other accounts are outside this metric.
+
+To activate updates, publish the contents of this `github-profile` folder as the root of the special `ahmed4k4/ahmed4k4` GitHub profile repository, ensure Actions are enabled, then run **Refresh profile statistics** once from the Actions tab. The workflow then refreshes twice daily.
 
 ## Contact
 
