@@ -416,11 +416,33 @@ def comments_from_search() -> dict[str, Any]:
     }
 
 
+def search_extra() -> dict[str, Any]:
+    """Unauthenticated, all-time public totals from the search API (best effort)."""
+    out: dict[str, Any] = {}
+    for key, query, path in (
+        ("pull_requests_opened", f"author:{USERNAME}+type:pr+is:public", "issues"),
+        ("issues_opened", f"author:{USERNAME}+type:issue+is:public", "issues"),
+        ("commits_total", f"author:{USERNAME}", "commits"),
+    ):
+        try:
+            out[key] = int(rest(f"/search/{path}?q={query}&per_page=1")["total_count"])
+        except Exception as exc:  # noqa: BLE001
+            print(f"::warning::search {key} unavailable ({exc})", file=sys.stderr)
+    return out
+
+
 def previous_snapshot() -> dict[str, Any] | None:
     path = ROOT / "assets/github-stats.json"
     try:
         return json.loads(path.read_text(encoding="utf-8"))
     except (OSError, ValueError):
+        return None
+
+
+def search_total(path: str) -> int | None:
+    try:
+        return int(rest(path + "&per_page=1")["total_count"])
+    except Exception:  # noqa: BLE001
         return None
 
 
@@ -477,8 +499,9 @@ def collect() -> dict[str, Any]:
         "open_issues_and_pull_requests": sum(int(repo.get("open_issues_count", 0)) for repo in owned),
         "comments_total": comments["comments_total"],
         "comment_breakdown": comments,
-        "pull_requests_opened": (comments.get("extra") or {}).get("pull_requests_opened"),
-        "issues_opened": (comments.get("extra") or {}).get("issues_opened"),
+        "pull_requests_opened": {**search_extra(), **(comments.get("extra") or {})}.get("pull_requests_opened"),
+        "issues_opened": {**search_extra(), **(comments.get("extra") or {})}.get("issues_opened"),
+        "commits_total": search_extra().get("commits_total"),
         "commits_last_year": (comments.get("extra") or {}).get("commits_last_year"),
         "since": (profile.get("created_at") or "")[:4] or "—",
         "languages": languages,
