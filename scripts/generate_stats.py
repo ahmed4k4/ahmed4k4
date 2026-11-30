@@ -40,9 +40,13 @@ STARTED = time.time()
 BUDGET = 200  # seconds; after this every remaining call is skipped and last known values are kept
 TOKEN = os.getenv("GH_STATS_TOKEN") or os.getenv("GH_TOKEN") or os.getenv("GITHUB_TOKEN")
 
-# Only numbers that were actually confirmed on the live site are listed here (184 public commits).
-# Everything else is None until the first successful run, and is shown as an em dash, never as an invented figure.
-BASELINE: dict[str, Any] = {"commits_total": 184}
+# Numbers confirmed on the live site / card (screenshots, 1 Dec 2026). Used only until the first successful run
+# and whenever the API cannot be reached, so the card is never empty and never shows an invented figure.
+BASELINE: dict[str, Any] = {
+    "public_repositories": 33, "followers": 3, "stars": 0, "forks": 0,
+    "commits_total": 184, "pull_requests_opened": 4, "issues_opened": 0,
+    "languages": {"TypeScript": 37, "HTML": 23, "JavaScript": 13, "Python": 13, "C": 7, "CSS": 7},
+}
 
 
 def log(message: str) -> None:
@@ -99,26 +103,17 @@ def search_count(kind: str, query: str) -> int | None:
         return None
 
 
-def graphql_totals() -> dict[str, int | None]:
-    """Exact all-time comment counts. Only works when a token is available; always optional."""
+def graphql_commits_last_year() -> int | None:
+    """Commits in the last 12 months (needs a token; optional)."""
     if not TOKEN:
-        return {}
-    query = """query($login:String!){user(login:$login){
-      issueComments{totalCount} commitComments{totalCount} repositoryDiscussionComments{totalCount}
-      contributionsCollection{totalCommitContributions totalPullRequestReviewContributions}}}"""
+        return None
+    query = "query($login:String!){user(login:$login){contributionsCollection{totalCommitContributions}}}"
     try:
         reply = request("/graphql", graphql={"query": query, "variables": {"login": USERNAME}})
-        user = (reply.get("data") or {}).get("user")
-        if not user or reply.get("errors"):
-            raise RuntimeError(json.dumps(reply.get("errors") or "no user"))
-        return {
-            "comments_total": (user["issueComments"]["totalCount"] + user["commitComments"]["totalCount"]
-                               + user["repositoryDiscussionComments"]["totalCount"]),
-            "commits_last_year": user["contributionsCollection"]["totalCommitContributions"],
-        }
+        return int(reply["data"]["user"]["contributionsCollection"]["totalCommitContributions"])
     except Exception as exc:  # noqa: BLE001
-        log(f"::warning::GraphQL totals unavailable (REST numbers are used instead): {exc}")
-        return {}
+        log(f"::warning::GraphQL unavailable (optional): {exc}")
+        return None
 
 
 def load_snapshot() -> dict[str, Any]:
@@ -179,31 +174,17 @@ def collect(previous: dict[str, Any]) -> dict[str, Any]:
         "commits_total": ("commits", f"author:{USERNAME}"),
         "pull_requests_opened": ("issues", f"author:{USERNAME} type:pr is:public"),
         "issues_opened": ("issues", f"author:{USERNAME} type:issue is:public"),
-        "threads_commented": ("issues", f"commenter:{USERNAME} is:public"),
     }
     for key, (kind, query) in searches.items():
         value = search_count(kind, query)
         if value is None:
-            value = keep(key) if key != "threads_commented" else previous.get(key)
+            value = keep(key)
             notes.append(key)
         out[key] = value
 
-    # 3. exact comment totals (token only) -> otherwise the public count of threads commented on
-    exact = graphql_totals()
-    out["commits_last_year"] = exact.get("commits_last_year", previous.get("commits_last_year"))
-    if "comments_total" in exact:
-        out["comments_total"] = exact["comments_total"]
-        source = "graphql-totals"
-    elif out.get("threads_commented") is not None:
-        out["comments_total"] = out["threads_commented"]
-        source = "search-threads"
-    elif previous.get("comments_total") is not None:
-        out["comments_total"] = previous["comments_total"]
-        source = (previous.get("comment_breakdown") or {}).get("source", "search-threads")
-    else:
-        out["comments_total"] = None
-        source = "unavailable"
-    out["comment_breakdown"] = {"source": source}
+    # 3. optional: commits in the last year
+    last_year = graphql_commits_last_year()
+    out["commits_last_year"] = last_year if last_year is not None else previous.get("commits_last_year")
     out["stale_fields"] = notes
     out["updated"] = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     return out
@@ -222,8 +203,8 @@ def card(data: dict[str, Any], compact: bool = False) -> str:
     esc = lambda v: html.escape(str(v))
     W, H = (600, 560) if compact else (1200, 340)
     cells = [("Public repositories", data.get("public_repositories")), ("Public commits", data.get("commits_total")),
-             ("Pull requests", data.get("pull_requests_opened")), ("Public comments", data.get("comments_total")),
-             ("Stars earned", data.get("stars")), ("Followers", data.get("followers"))]
+             ("Pull requests", data.get("pull_requests_opened")), ("Stars earned", data.get("stars")),
+             ("Followers", data.get("followers")), ("Languages", len(data.get("languages") or {}) or None)]
     langs = sorted((data.get("languages") or {}).items(), key=lambda kv: (-kv[1], kv[0]))[:6]
     total = sum(v for _, v in langs) or 1
     p = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" '
@@ -282,7 +263,7 @@ def main() -> None:
     write(ASSETS / "github.svg", card(data) + "\n")
     write(ASSETS / "sm" / "github.svg", card(data, True) + "\n")
     print(json.dumps({k: data.get(k) for k in (
-        "public_repositories", "commits_total", "pull_requests_opened", "comments_total", "followers", "stars", "stale_fields", "updated")},
+        "public_repositories", "commits_total", "pull_requests_opened", "followers", "stars", "stale_fields", "updated")},
         indent=2, ensure_ascii=False))
 
 

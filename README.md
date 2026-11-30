@@ -188,7 +188,7 @@ Arabic: Native · English: Intermediate. Training tracks are not described as is
 <p align="center"><picture><source media="(max-width: 640px)" srcset="assets/sm/github.svg" /><img src="assets/github.svg" alt="Live public GitHub repository metrics" width="100%" /></picture></p>
 
 Numbers are refreshed automatically every 6 hours by GitHub Actions and are the same numbers shown on the [portfolio website](https://ahmed4k4.vercel.app).
-No setup is needed: the workflow uses the built-in token. To get the exact all-time comment total, optionally add a read-only token as the `GH_STATS_TOKEN` Actions secret.
+No setup is needed: the workflow uses the built-in token. Optionally add a read-only token as the `GH_STATS_TOKEN` Actions secret for the most exact all-time counts.
 
 <sub>Maintenance: publish the contents of this folder as the root of the `ahmed4k4/ahmed4k4` profile repository, enable **Settings → Actions → General → Workflow permissions → Read and write**, then run **Refresh profile statistics** once from the Actions tab.</sub>
 
