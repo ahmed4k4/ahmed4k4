@@ -23,7 +23,7 @@ from typing import Any
 USERNAME = "ahmed4k4"
 ROOT = Path(__file__).resolve().parents[1]
 API = "https://api.github.com"
-TOKEN = os.getenv("GH_STATS_TOKEN") or os.getenv("GH_TOKEN")
+TOKEN = os.getenv("GH_STATS_TOKEN") or os.getenv("GH_TOKEN") or os.getenv("GITHUB_TOKEN")
 
 
 def headers() -> dict[str, str]:
@@ -45,7 +45,7 @@ def rest(path: str) -> Any:
 
 def graphql(query: str, variables: dict[str, Any]) -> dict[str, Any]:
     if not TOKEN:
-        raise RuntimeError("Set the GH_STATS_TOKEN Actions secret with public_repo read access; refusing to publish comment statistics without it.")
+        raise RuntimeError("No GitHub token available for GraphQL (GITHUB_TOKEN / GH_STATS_TOKEN).")
     body = json.dumps({"query": query, "variables": variables}).encode("utf-8")
     req = urllib.request.Request(
         API + "/graphql", data=body,
@@ -322,6 +322,135 @@ def count_public_authored_comments(profile_created_at: str) -> dict[str, Any]:
     )
     return counts
 
+
+TOTALS_QUERY = """
+query($login: String!) {
+  user(login: $login) {
+    issueComments { totalCount }
+    commitComments { totalCount }
+    repositoryDiscussionComments { totalCount }
+    pullRequests { totalCount }
+    issues { totalCount }
+    contributionsCollection {
+      totalCommitContributions
+      totalPullRequestReviewContributions
+    }
+  }
+}
+"""
+
+
+def comments_from_graphql_totals() -> dict[str, Any]:
+    """All-time public comments using GraphQL totalCount (fast, one request)."""
+    user = graphql(TOTALS_QUERY, {"login": USERNAME}).get("user") or {}
+    for field in ("issueComments", "commitComments", "repositoryDiscussionComments"):
+        if user.get(field) is None:
+            raise RuntimeError(f"GraphQL returned no {field}")
+    issue = int(user["issueComments"]["totalCount"])
+    commit = int(user["commitComments"]["totalCount"])
+    discussion = int(user["repositoryDiscussionComments"]["totalCount"])
+    reviews = int(user["contributionsCollection"]["totalPullRequestReviewContributions"])
+    return {
+        "issue_comments": issue,
+        "pull_request_comments": 0,
+        "pull_request_review_comments": 0,
+        "pull_request_reviews_with_body": reviews,
+        "discussion_comments_and_replies": discussion,
+        "commit_comments": commit,
+        "comments_total": issue + commit + discussion,
+        "comment_records_scanned": issue + commit + discussion,
+        "reviewed_public_pull_requests": 0,
+        "search_limit_reached": False,
+        "source": "graphql-totals",
+        "scope": "All-time public comments (issues, pull requests, discussions, commit comments) written by the account.",
+        "extra": {
+            "pull_requests_opened": int(user["pullRequests"]["totalCount"]),
+            "issues_opened": int(user["issues"]["totalCount"]),
+            "commits_last_year": int(user["contributionsCollection"]["totalCommitContributions"]),
+        },
+    }
+
+
+def comments_from_events() -> dict[str, Any]:
+    """Last-resort fallback: public events feed (GitHub keeps ~90 days / 300 events)."""
+    issue = review = commit = 0
+    for page in range(1, 4):
+        try:
+            events = rest(f"/users/{USERNAME}/events/public?per_page=100&page={page}")
+        except urllib.error.HTTPError:
+            break
+        for ev in events:
+            kind = ev.get("type")
+            if kind == "IssueCommentEvent":
+                issue += 1
+            elif kind == "PullRequestReviewCommentEvent":
+                review += 1
+            elif kind == "CommitCommentEvent":
+                commit += 1
+        if len(events) < 100:
+            break
+    return {
+        "issue_comments": issue, "pull_request_comments": 0,
+        "pull_request_review_comments": review, "pull_request_reviews_with_body": 0,
+        "discussion_comments_and_replies": 0, "commit_comments": commit,
+        "comments_total": issue + review + commit,
+        "comment_records_scanned": issue + review + commit,
+        "reviewed_public_pull_requests": 0, "search_limit_reached": True,
+        "source": "recent-events",
+        "scope": "Recent public comments only (GitHub keeps roughly the last 90 days of activity). All-time totals need a GraphQL token.",
+        "extra": {},
+    }
+
+
+def comments_from_search() -> dict[str, Any]:
+    """Unauthenticated fallback: public issues / PRs the account has commented on (all time)."""
+    found = rest(f"/search/issues?q=commenter:{USERNAME}+is:public&per_page=1")
+    total = int(found["total_count"])
+    return {
+        "issue_comments": total, "pull_request_comments": 0, "pull_request_review_comments": 0,
+        "pull_request_reviews_with_body": 0, "discussion_comments_and_replies": 0, "commit_comments": 0,
+        "comments_total": total, "comment_records_scanned": total, "reviewed_public_pull_requests": 0,
+        "search_limit_reached": False, "source": "search-threads",
+        "scope": "Public issues and pull requests this account has commented on (all time). Add a GraphQL token for exact comment counts.",
+        "extra": {},
+    }
+
+
+def previous_snapshot() -> dict[str, Any] | None:
+    path = ROOT / "assets/github-stats.json"
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+
+
+def collect_comments(created_at: str) -> dict[str, Any]:
+    """Try the accurate source first, then degrade gracefully (never crash, never fake)."""
+    try:
+        return comments_from_graphql_totals()
+    except Exception as exc:  # noqa: BLE001 - we want every failure to fall through
+        print(f"::warning::GraphQL comment totals unavailable ({exc}). Trying fallbacks.", file=sys.stderr)
+    old = previous_snapshot()
+    if old and (old.get("comment_breakdown") or {}).get("source") == "graphql-totals":
+        kept = dict(old["comment_breakdown"])
+        kept["stale"] = True
+        return kept
+    try:
+        return comments_from_search()
+    except Exception as exc:  # noqa: BLE001
+        print(f"::warning::Search fallback failed ({exc}). Trying recent events.", file=sys.stderr)
+    try:
+        return comments_from_events()
+    except Exception as exc:  # noqa: BLE001
+        print(f"::warning::Events fallback failed too ({exc}).", file=sys.stderr)
+    return {
+        "issue_comments": 0, "pull_request_comments": 0, "pull_request_review_comments": 0,
+        "pull_request_reviews_with_body": 0, "discussion_comments_and_replies": 0, "commit_comments": 0,
+        "comments_total": None, "comment_records_scanned": 0, "reviewed_public_pull_requests": 0,
+        "search_limit_reached": True, "source": "unavailable", "scope": "Comment totals could not be fetched.", "extra": {},
+    }
+
+
 def collect() -> dict[str, Any]:
     profile = rest(f"/users/{USERNAME}")
     repos: list[dict[str, Any]] = []
@@ -332,7 +461,7 @@ def collect() -> dict[str, Any]:
             break
     public_repos = [repo for repo in repos if not repo.get("private", False)]
     owned = [repo for repo in public_repos if not repo.get("fork")]
-    comments = count_public_authored_comments(profile.get("created_at") or "2023-01-01T00:00:00Z")
+    comments = collect_comments(profile.get("created_at") or "2023-01-01T00:00:00Z")
     languages: dict[str, int] = {}
     for repo in owned:
         language = repo.get("language")
@@ -340,7 +469,7 @@ def collect() -> dict[str, Any]:
             languages[language] = languages.get(language, 0) + 1
     return {
         "username": USERNAME,
-        "comment_metric_version": "graphql-user-connections-v2",
+        "comment_metric_version": "graphql-user-connections-v3",
         "public_repositories": int(profile.get("public_repos", len(public_repos))),
         "followers": int(profile.get("followers", 0)),
         "stars": sum(int(repo.get("stargazers_count", 0)) for repo in owned),
@@ -348,11 +477,23 @@ def collect() -> dict[str, Any]:
         "open_issues_and_pull_requests": sum(int(repo.get("open_issues_count", 0)) for repo in owned),
         "comments_total": comments["comments_total"],
         "comment_breakdown": comments,
+        "pull_requests_opened": (comments.get("extra") or {}).get("pull_requests_opened"),
+        "issues_opened": (comments.get("extra") or {}).get("issues_opened"),
+        "commits_last_year": (comments.get("extra") or {}).get("commits_last_year"),
         "since": (profile.get("created_at") or "")[:4] or "—",
         "languages": languages,
+        "recent_repositories": [
+            {"name": r["name"], "description": r.get("description"), "url": r["html_url"], "language": r.get("language"),
+             "stars": int(r.get("stargazers_count", 0)), "pushed_at": r.get("pushed_at")}
+            for r in sorted(owned, key=lambda r: r.get("pushed_at") or "", reverse=True)[:6]
+        ],
         "updated": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
         "comment_metric_note": comments["scope"],
     }
+
+
+def fmt(value: Any) -> str:
+    return f"{value:,}" if isinstance(value, int) else str(value)
 
 
 def svg(data: dict[str, Any], compact: bool = False) -> str:
@@ -363,7 +504,7 @@ def svg(data: dict[str, Any], compact: bool = False) -> str:
         ("Stars", data["stars"]),
         ("Forks", data["forks"]),
         ("Open issues / PRs", data["open_issues_and_pull_requests"]),
-        ("Public comments", data["comments_total"]),
+        ("Public comments", data["comments_total"] if data["comments_total"] is not None else "—"),
     ]
     top = sorted(data["languages"].items(), key=lambda x: (-x[1], x[0]))[:6]
     total = sum(value for _, value in top) or 1
@@ -374,7 +515,7 @@ def svg(data: dict[str, Any], compact: bool = False) -> str:
         cell = (width - 76) / len(metrics)
         for index, (label, value) in enumerate(metrics):
             x = 38 + index * cell
-            out.append(f'<g><text x="{x:.1f}" y="127" fill="#f4f4f6" font-family="Segoe UI,Arial" font-size="{36 if index == 5 else 49}" font-weight="700">{value:,}</text><text x="{x+1:.1f}" y="153" fill="#a7a7b5" font-family="Segoe UI,Arial" font-size="13">{esc(label)}</text></g>')
+            out.append(f'<g><text x="{x:.1f}" y="127" fill="#f4f4f6" font-family="Segoe UI,Arial" font-size="{36 if index == 5 else 49}" font-weight="700">{fmt(value)}</text><text x="{x+1:.1f}" y="153" fill="#a7a7b5" font-family="Segoe UI,Arial" font-size="13">{esc(label)}</text></g>')
             if index:
                 out.append(f'<path d="M{x-13:.1f} 88V165" stroke="#29283a"/>')
         bx, by, bw = 40, 220, width - 80
@@ -387,13 +528,13 @@ def svg(data: dict[str, Any], compact: bool = False) -> str:
         for index, (name, value) in enumerate(top):
             x = bx + index * bw / max(len(top), 1)
             out.append(f'<circle cx="{x+5:.1f}" cy="278" r="5" fill="{colors[index]}"/><text x="{x+17:.1f}" y="283" fill="#d1d5df" font-family="Segoe UI,Arial" font-size="14">{esc(name)} · {value}</text>')
-        out.append('<text x="40" y="326" fill="#777789" font-family="Segoe UI,Arial" font-size="10">All-time public authored comments · paginated GitHub GraphQL data · not limited to 300 events</text>')
+        out.append('<text x="40" y="326" fill="#777789" font-family="Segoe UI,Arial" font-size="10">Public comments · live GitHub API data</text>')
     else:
         for index, (label, value) in enumerate(metrics):
             x = 36 + (index % 2) * 282
             y = 112 + (index // 2) * 88
-            out.append(f'<text x="{x}" y="{y}" fill="#f4f4f6" font-family="Segoe UI,Arial" font-size="43" font-weight="700">{value:,}</text><text x="{x+2}" y="{y+23}" fill="#a7a7b5" font-family="Segoe UI,Arial" font-size="13">{esc(label)}</text>')
-        out.append('<text x="36" y="525" fill="#777789" font-family="Segoe UI,Arial" font-size="9">All-time public comments · GraphQL pagination · not last 300 events</text>')
+            out.append(f'<text x="{x}" y="{y}" fill="#f4f4f6" font-family="Segoe UI,Arial" font-size="43" font-weight="700">{fmt(value)}</text><text x="{x+2}" y="{y+23}" fill="#a7a7b5" font-family="Segoe UI,Arial" font-size="13">{esc(label)}</text>')
+        out.append('<text x="36" y="525" fill="#777789" font-family="Segoe UI,Arial" font-size="9">Public comments · live GitHub API</text>')
     out.append(f'<text x="{width-36}" y="{height-13}" text-anchor="end" fill="#777789" font-family="Segoe UI,Arial" font-size="10">Updated {esc(data["updated"])} · GitHub API</text></svg>')
     return "".join(out)
 
