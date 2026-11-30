@@ -1,7 +1,7 @@
 {
   "username": "ahmed4k4",
   "comment_metric_version": "graphql-user-connections-v3",
-  "public_repositories": 32,
+  "public_repositories": 33,
   "followers": 3,
   "stars": 0,
   "forks": 0,
@@ -23,32 +23,40 @@
     "extra": {
       "pull_requests_opened": 4,
       "issues_opened": 0,
-      "commits_last_year": 199
+      "commits_last_year": 201
     }
   },
   "pull_requests_opened": 4,
   "issues_opened": 0,
-  "commits_total": 185,
-  "commits_last_year": 199,
+  "commits_total": 184,
+  "commits_last_year": 201,
   "since": "2023",
   "languages": {
-    "PLpgSQL": 2,
-    "TypeScript": 10,
+    "HTML": 7,
+    "TypeScript": 11,
     "JavaScript": 4,
     "Python": 4,
     "CSS": 2,
+    "PLpgSQL": 1,
     "C": 2,
-    "PHP": 2,
-    "HTML": 6
+    "PHP": 2
   },
   "recent_repositories": [
     {
-      "name": "portfolio",
+      "name": "biggest-branches-page",
       "description": null,
-      "url": "https://github.com/ahmed4k4/portfolio",
-      "language": "PLpgSQL",
+      "url": "https://github.com/ahmed4k4/biggest-branches-page",
+      "language": "HTML",
       "stars": 0,
-      "pushed_at": "2026-11-30T06:27:53Z"
+      "pushed_at": "2026-11-30T16:58:22Z"
+    },
+    {
+      "name": "biggest-erp",
+      "description": null,
+      "url": "https://github.com/ahmed4k4/biggest-erp",
+      "language": "TypeScript",
+      "stars": 0,
+      "pushed_at": "2026-11-30T13:58:53Z"
     },
     {
       "name": "ahmed4k4",
@@ -56,7 +64,15 @@
       "url": "https://github.com/ahmed4k4/ahmed4k4",
       "language": "Python",
       "stars": 0,
-      "pushed_at": "2026-11-30T06:13:48Z"
+      "pushed_at": "2026-11-30T06:30:00Z"
+    },
+    {
+      "name": "portfolio",
+      "description": null,
+      "url": "https://github.com/ahmed4k4/portfolio",
+      "language": "TypeScript",
+      "stars": 0,
+      "pushed_at": "2026-11-30T06:27:53Z"
     },
     {
       "name": "retail-suite",
@@ -67,30 +83,14 @@
       "pushed_at": "2026-11-29T03:52:41Z"
     },
     {
-      "name": "biggest-erp",
-      "description": null,
-      "url": "https://github.com/ahmed4k4/biggest-erp",
-      "language": "TypeScript",
-      "stars": 0,
-      "pushed_at": "2026-11-29T02:35:12Z"
-    },
-    {
       "name": "gym-tracker",
       "description": null,
       "url": "https://github.com/ahmed4k4/gym-tracker",
       "language": "CSS",
       "stars": 0,
       "pushed_at": "2026-11-29T01:46:02Z"
-    },
-    {
-      "name": "archai-nfc-system",
-      "description": null,
-      "url": "https://github.com/ahmed4k4/archai-nfc-system",
-      "language": "JavaScript",
-      "stars": 0,
-      "pushed_at": "2026-11-27T01:52:16Z"
     }
   ],
-  "updated": "2026-11-30 06:29 UTC",
+  "updated": "2026-11-30 19:33 UTC",
   "comment_metric_note": "All-time public comments (issues, pull requests, discussions, commit comments) written by the account."
 }
