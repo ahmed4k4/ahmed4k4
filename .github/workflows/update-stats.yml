@@ -3,13 +3,15 @@ name: Refresh profile statistics
 on:
   workflow_dispatch:
   schedule:
-    - cron: '23 */6 * * *'
+    - cron: "17 */6 * * *"   # every 6 hours
   push:
     branches: [main]
     paths:
-      - 'scripts/generate_stats.py'
-      - '.github/workflows/update-stats.yml'
+      - "scripts/generate_stats.py"
+      - ".github/workflows/update-stats.yml"
 
+# Needed so the job can commit the refreshed files.
+# Also enable: Settings -> Actions -> General -> Workflow permissions -> "Read and write permissions".
 permissions:
   contents: write
 
@@ -20,30 +22,35 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - name: Checkout profile repository
+      - name: Checkout
         uses: actions/checkout@v4
 
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
+          python-version: "3.12"
 
-      - name: Generate live profile metrics
+      - name: Refresh GitHub numbers
         env:
-          # Optional: add a GH_STATS_TOKEN secret for even more accurate numbers.
-          # Without it the built-in GITHUB_TOKEN is used automatically, so no setup is required.
+          # Optional: create a classic/fine-grained token with public read access and save it as the
+          # GH_STATS_TOKEN secret for exact all-time comment totals. Without it the built-in token is used.
           GH_STATS_TOKEN: ${{ secrets.GH_STATS_TOKEN || secrets.GITHUB_TOKEN }}
+          GH_STATS_USER: ${{ github.repository_owner }}
         run: python scripts/generate_stats.py
 
-      - name: Commit updated metrics
+      - name: Commit refreshed files
         run: |
-          mkdir -p assets/sm
-          if [[ -n "$(git status --porcelain assets/github.svg assets/sm/github.svg assets/github-stats.json)" ]]; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add assets/github.svg assets/sm/github.svg assets/github-stats.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/github-stats.json assets/github.svg assets/sm/github.svg
+          if git diff --staged --quiet; then
+            echo "Nothing changed."
+          else
             git commit -m "chore: refresh GitHub profile metrics"
-            git pull --rebase origin "${GITHUB_REF_NAME}" || true
-            git push
+            for attempt in 1 2 3; do
+              git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push && break
+              echo "push attempt ${attempt} failed, retrying"; sleep 5
+            done
           fi

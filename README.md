@@ -12,6 +12,10 @@
   <a href="https://github.com/ahmed4k4"><img src="assets/btn-github.svg" alt="GitHub" height="40" /></a>
 </p>
 
+<p align="center">
+  <sub><a href="#engineering-profile">Profile</a> · <a href="#01--web-platforms--business-systems">Web</a> · <a href="#02--embedded-systems-iot--robotics">Embedded</a> · <a href="#engineering-toolkit">Toolkit</a> · <a href="#github-activity">Activity</a> · <a href="#contact">Contact</a></sub>
+</p>
+
 <table>
   <tr>
     <td width="190" align="center" valign="middle">
@@ -85,6 +89,9 @@ Repository: [ahmed4k4/NetworkMonitor](https://github.com/ahmed4k4/NetworkMonitor
 
 **Hazo Stor — E-Commerce Platform** · Responsive storefront and product-discovery experience using HTML, CSS and JavaScript.
 
+<details>
+<summary><b>More projects &amp; experiments</b> (AI, earlier web apps, hardware prototypes)</summary>
+
 **AI, Computer Vision &amp; Automation Projects**
 
 - **Python AI API &amp; ML Integration Experiments** · [Repository](https://github.com/ahmed4k4/ai-api) · Python API endpoints and service-integration experiments.
@@ -108,6 +115,8 @@ Repository: [ahmed4k4/NetworkMonitor](https://github.com/ahmed4k4/NetworkMonitor
 - ESP32 OLED voice-assistant/status interface and ESP32-S3 online-AI voice terminal exploration; Arduino/ESP32 miniature production-line model; PID black-line follower; ultrasonic obstacle-avoidance robot; Bluetooth smartphone-controlled robot car; servo robotic arm; ATmega32 development board and ROV manipulator assembly.
 - High-power audio amplifier power-supply PCB design concept (not claimed as certified or load-tested at 3 kW).
 - PN532 NFC URL writer and patient-profile interface experiment (not a production medical record system).
+
+</details>
 
 ## 02 / Embedded Systems, IoT &amp; Robotics
 
@@ -178,11 +187,10 @@ Arabic: Native · English: Intermediate. Training tracks are not described as is
 
 <p align="center"><picture><source media="(max-width: 640px)" srcset="assets/sm/github.svg" /><img src="assets/github.svg" alt="Live public GitHub repository metrics" width="100%" /></picture></p>
 
-Metrics are refreshed twice daily by GitHub Actions. The public comment total is built from paginated GitHub GraphQL user connections for Issue/PR comments, Discussion comments/replies and commit comments, plus the account's paginated pull-request review contributions (inline review comments and written review text). It includes public repositories owned by other accounts and excludes private repositories; it is not limited to the 300-event activity feed.
+Numbers are refreshed automatically every 6 hours by GitHub Actions and are the same numbers shown on the [portfolio website](https://ahmed4k4.vercel.app).
+No setup is needed: the workflow uses the built-in token. To get the exact all-time comment total, optionally add a read-only token as the `GH_STATS_TOKEN` Actions secret.
 
-**Required one-time setup:** create a GitHub classic Personal Access Token with `public_repo` read access, then add it to this profile repository as Actions secret `GH_STATS_TOKEN` (Settings → Secrets and variables → Actions). Do not commit the token to this repository. This token is needed because the built-in `GITHUB_TOKEN` is scoped to this one repository and cannot reliably enumerate the account's public comments in repositories owned by other people. The workflow fails rather than publishing a false zero when the secret or required GraphQL connections are unavailable.
-
-To activate updates, publish the contents of this `github-profile` folder as the root of the special `ahmed4k4/ahmed4k4` GitHub profile repository, ensure Actions are enabled, then run **Refresh profile statistics** once from the Actions tab. The workflow then refreshes twice daily. The `GH_STATS_TOKEN` secret is required for the account-level GraphQL comment connections; the built-in `GITHUB_TOKEN` is used only for the workflow checkout and generated-file commit.
+<sub>Maintenance: publish the contents of this folder as the root of the `ahmed4k4/ahmed4k4` profile repository, enable **Settings → Actions → General → Workflow permissions → Read and write**, then run **Refresh profile statistics** once from the Actions tab.</sub>
 
 ## Contact
 
