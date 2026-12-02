@@ -202,10 +202,10 @@ def fmt(value: Any) -> str:
 def card(data: dict[str, Any], compact: bool = False) -> str:
     esc = lambda v: html.escape(str(v))
     W, H = (600, 560) if compact else (1200, 340)
+    langs = sorted((data.get("languages") or {}).items(), key=lambda kv: (-kv[1], kv[0]))[:6]
     cells = [("Public repositories", data.get("public_repositories")), ("Public commits", data.get("commits_total")),
              ("Pull requests", data.get("pull_requests_opened")), ("Stars earned", data.get("stars")),
-             ("Followers", data.get("followers")), ("Languages", len(data.get("languages") or {}) or None)]
-    langs = sorted((data.get("languages") or {}).items(), key=lambda kv: (-kv[1], kv[0]))[:6]
+             ("Followers", data.get("followers")), ("Top languages", len(langs) or None)]
     total = sum(v for _, v in langs) or 1
     p = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" '
          f'aria-label="GitHub in numbers for {esc(USERNAME)}"><title>GitHub in numbers · {esc(USERNAME)}</title>'
@@ -221,7 +221,7 @@ def card(data: dict[str, Any], compact: bool = False) -> str:
             p.append(f'<g class="n" style="animation-delay:{i*.08:.2f}s"><text x="{x}" y="{y}" fill="#f4f4f6" font-family="{FONT}" font-size="40" font-weight="700">{fmt(value)}</text>'
                      f'<text x="{x+2}" y="{y+22}" fill="#9a9cab" font-family="{FONT}" font-size="15">{label}</text></g>')
         by, bw = 360, W - 72
-        p.append(f'<text x="36" y="{by-14}" fill="#f4f4f6" font-family="{FONT}" font-size="16" font-weight="600">Main languages</text>')
+        p.append(f'<text x="36" y="{by-14}" fill="#f4f4f6" font-family="{FONT}" font-size="16" font-weight="600">Top languages (by repositories)</text>')
     else:
         colw = (W - 80) / len(cells)
         for i, (label, value) in enumerate(cells):
@@ -231,7 +231,7 @@ def card(data: dict[str, Any], compact: bool = False) -> str:
             if i:
                 p.append(f'<path d="M{x-14:.1f} 62V138" stroke="#262836"/>')
         by, bw = 214, W - 80
-        p.append(f'<text x="40" y="190" fill="#f4f4f6" font-family="{FONT}" font-size="16" font-weight="600">Main languages</text>')
+        p.append(f'<text x="40" y="190" fill="#f4f4f6" font-family="{FONT}" font-size="16" font-weight="600">Top languages (by repositories)</text>')
     bx = 36 if compact else 40
     p.append(f'<rect x="{bx}" y="{by}" width="{bw}" height="12" rx="6" fill="#1b1c26"/>')
     x = float(bx)

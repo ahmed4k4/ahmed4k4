@@ -14,6 +14,7 @@ on:
 # Also enable: Settings -> Actions -> General -> Workflow permissions -> "Read and write permissions".
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: profile-stats
@@ -34,8 +35,8 @@ jobs:
 
       - name: Refresh GitHub numbers
         env:
-          # Optional: create a classic/fine-grained token with public read access and save it as the
-          # GH_STATS_TOKEN secret for exact all-time comment totals. Without it the built-in token is used.
+          # Optional but recommended: a read-only personal access token saved as the GH_STATS_TOKEN secret
+          # gives exact all-time counts (see SETUP_GITHUB_STATS_AR.md). Without it the built-in token is used.
           GH_STATS_TOKEN: ${{ secrets.GH_STATS_TOKEN || secrets.GITHUB_TOKEN }}
           GH_STATS_USER: ${{ github.repository_owner }}
         run: python scripts/generate_stats.py
@@ -54,3 +55,9 @@ jobs:
               echo "push attempt ${attempt} failed, retrying"; sleep 5
             done
           fi
+
+      # GitHub pauses scheduled workflows after ~60 days without repository activity; this keeps the schedule alive.
+      - name: Keep the schedule enabled
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/update-stats.yml/enable" || true

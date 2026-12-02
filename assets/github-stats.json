@@ -1,74 +1,18 @@
 {
-  "username": "ahmed4k4",
   "public_repositories": 33,
   "followers": 3,
   "stars": 0,
   "forks": 0,
-  "since": "2023",
-  "languages": {
-    "TypeScript": 11,
-    "Python": 4,
-    "HTML": 7,
-    "CSS": 2,
-    "JavaScript": 4,
-    "PLpgSQL": 1,
-    "C": 2,
-    "PHP": 2
-  },
-  "recent_repositories": [
-    {
-      "name": "retail-suite",
-      "description": null,
-      "url": "https://github.com/ahmed4k4/retail-suite",
-      "language": "TypeScript",
-      "stars": 0,
-      "pushed_at": "2026-12-01T04:59:48Z"
-    },
-    {
-      "name": "biggest-erp",
-      "description": null,
-      "url": "https://github.com/ahmed4k4/biggest-erp",
-      "language": "TypeScript",
-      "stars": 0,
-      "pushed_at": "2026-12-01T03:23:30Z"
-    },
-    {
-      "name": "secure-lms-marketplace",
-      "description": null,
-      "url": "https://github.com/ahmed4k4/secure-lms-marketplace",
-      "language": "TypeScript",
-      "stars": 0,
-      "pushed_at": "2026-12-01T00:39:30Z"
-    },
-    {
-      "name": "portfolio",
-      "description": null,
-      "url": "https://github.com/ahmed4k4/portfolio",
-      "language": "TypeScript",
-      "stars": 0,
-      "pushed_at": "2026-12-01T00:10:36Z"
-    },
-    {
-      "name": "ahmed4k4",
-      "description": null,
-      "url": "https://github.com/ahmed4k4/ahmed4k4",
-      "language": "Python",
-      "stars": 0,
-      "pushed_at": "2026-11-30T23:30:33Z"
-    },
-    {
-      "name": "biggest-branches-page",
-      "description": null,
-      "url": "https://github.com/ahmed4k4/biggest-branches-page",
-      "language": "HTML",
-      "stars": 0,
-      "pushed_at": "2026-11-30T16:58:22Z"
-    }
-  ],
-  "commits_total": 191,
+  "commits_total": 184,
   "pull_requests_opened": 4,
   "issues_opened": 0,
-  "commits_last_year": 210,
-  "stale_fields": [],
-  "updated": "2026-12-01 16:03 UTC"
+  "languages": {
+    "TypeScript": 37,
+    "HTML": 23,
+    "JavaScript": 13,
+    "Python": 13,
+    "C": 7,
+    "CSS": 7
+  },
+  "updated": "2026-12-01 04:06 UTC"
 }
