@@ -6,10 +6,10 @@
   "forks": 0,
   "since": "2023",
   "languages": {
-    "TypeScript": 11,
     "C++": 1,
-    "JavaScript": 5,
+    "TypeScript": 11,
     "Python": 4,
+    "JavaScript": 5,
     "HTML": 7,
     "CSS": 2,
     "PLpgSQL": 1,
@@ -17,6 +17,38 @@
     "PHP": 2
   },
   "recent_repositories": [
+    {
+      "name": "nfc_arduino",
+      "description": null,
+      "url": "https://github.com/ahmed4k4/nfc_arduino",
+      "language": "C++",
+      "stars": 0,
+      "pushed_at": "2026-12-04T07:47:23Z"
+    },
+    {
+      "name": "biggest-erp",
+      "description": null,
+      "url": "https://github.com/ahmed4k4/biggest-erp",
+      "language": "TypeScript",
+      "stars": 0,
+      "pushed_at": "2026-12-04T07:44:10Z"
+    },
+    {
+      "name": "retail-suite",
+      "description": null,
+      "url": "https://github.com/ahmed4k4/retail-suite",
+      "language": "TypeScript",
+      "stars": 0,
+      "pushed_at": "2026-12-04T06:49:31Z"
+    },
+    {
+      "name": "ahmed4k4",
+      "description": null,
+      "url": "https://github.com/ahmed4k4/ahmed4k4",
+      "language": "Python",
+      "stars": 0,
+      "pushed_at": "2026-12-03T19:31:34Z"
+    },
     {
       "name": "secure-lms-marketplace",
       "description": null,
@@ -26,50 +58,18 @@
       "pushed_at": "2026-12-03T07:21:08Z"
     },
     {
-      "name": "retail-suite",
-      "description": null,
-      "url": "https://github.com/ahmed4k4/retail-suite",
-      "language": "TypeScript",
-      "stars": 0,
-      "pushed_at": "2026-12-03T05:12:28Z"
-    },
-    {
-      "name": "biggest-erp",
-      "description": null,
-      "url": "https://github.com/ahmed4k4/biggest-erp",
-      "language": "TypeScript",
-      "stars": 0,
-      "pushed_at": "2026-12-03T04:27:59Z"
-    },
-    {
-      "name": "nfc_arduino",
-      "description": null,
-      "url": "https://github.com/ahmed4k4/nfc_arduino",
-      "language": "C++",
-      "stars": 0,
-      "pushed_at": "2026-12-03T02:33:52Z"
-    },
-    {
       "name": "React-Admin-Dashboard-master",
       "description": null,
       "url": "https://github.com/ahmed4k4/React-Admin-Dashboard-master",
       "language": "JavaScript",
       "stars": 0,
       "pushed_at": "2026-12-03T02:20:16Z"
-    },
-    {
-      "name": "ahmed4k4",
-      "description": null,
-      "url": "https://github.com/ahmed4k4/ahmed4k4",
-      "language": "Python",
-      "stars": 0,
-      "pushed_at": "2026-12-02T15:07:54Z"
     }
   ],
-  "commits_total": 205,
-  "pull_requests_opened": 7,
+  "commits_total": 209,
+  "pull_requests_opened": 9,
   "issues_opened": 0,
-  "commits_last_year": 224,
+  "commits_last_year": 228,
   "stale_fields": [],
-  "updated": "2026-12-03 19:31 UTC"
+  "updated": "2026-12-04 13:26 UTC"
 }
