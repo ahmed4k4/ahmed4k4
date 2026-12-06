@@ -6,8 +6,8 @@
   "forks": 0,
   "since": "2023",
   "languages": {
-    "Python": 4,
     "TypeScript": 11,
+    "Python": 4,
     "C++": 1,
     "JavaScript": 5,
     "HTML": 7,
@@ -18,20 +18,20 @@
   },
   "recent_repositories": [
     {
-      "name": "ahmed4k4",
-      "description": null,
-      "url": "https://github.com/ahmed4k4/ahmed4k4",
-      "language": "Python",
-      "stars": 0,
-      "pushed_at": "2026-12-06T00:01:54Z"
-    },
-    {
       "name": "biggest-erp",
       "description": null,
       "url": "https://github.com/ahmed4k4/biggest-erp",
       "language": "TypeScript",
       "stars": 0,
-      "pushed_at": "2026-12-05T12:00:39Z"
+      "pushed_at": "2026-12-06T07:54:03Z"
+    },
+    {
+      "name": "ahmed4k4",
+      "description": null,
+      "url": "https://github.com/ahmed4k4/ahmed4k4",
+      "language": "Python",
+      "stars": 0,
+      "pushed_at": "2026-12-06T07:29:00Z"
     },
     {
       "name": "retail-suite",
@@ -71,5 +71,5 @@
   "issues_opened": 0,
   "commits_last_year": 234,
   "stale_fields": [],
-  "updated": "2026-12-06 07:28 UTC"
+  "updated": "2026-12-06 20:29 UTC"
 }
