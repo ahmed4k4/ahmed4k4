@@ -1,6 +1,6 @@
 {
   "username": "ahmed4k4",
-  "public_repositories": 36,
+  "public_repositories": 37,
   "followers": 3,
   "stars": 0,
   "forks": 0,
@@ -18,12 +18,28 @@
   },
   "recent_repositories": [
     {
+      "name": "PartSync-master",
+      "description": null,
+      "url": "https://github.com/ahmed4k4/PartSync-master",
+      "language": null,
+      "stars": 0,
+      "pushed_at": "2026-12-08T16:07:23Z"
+    },
+    {
       "name": "biggest-erp",
       "description": null,
       "url": "https://github.com/ahmed4k4/biggest-erp",
       "language": "TypeScript",
       "stars": 0,
-      "pushed_at": "2026-12-07T12:37:15Z"
+      "pushed_at": "2026-12-08T15:04:07Z"
+    },
+    {
+      "name": "secure-lms-marketplace",
+      "description": null,
+      "url": "https://github.com/ahmed4k4/secure-lms-marketplace",
+      "language": "TypeScript",
+      "stars": 0,
+      "pushed_at": "2026-12-08T02:17:01Z"
     },
     {
       "name": "ahmed4k4",
@@ -31,7 +47,7 @@
       "url": "https://github.com/ahmed4k4/ahmed4k4",
       "language": "Python",
       "stars": 0,
-      "pushed_at": "2026-12-07T08:05:36Z"
+      "pushed_at": "2026-12-08T01:58:23Z"
     },
     {
       "name": "retail-suite",
@@ -48,28 +64,12 @@
       "language": null,
       "stars": 0,
       "pushed_at": "2026-12-05T08:19:40Z"
-    },
-    {
-      "name": "nfc_arduino",
-      "description": null,
-      "url": "https://github.com/ahmed4k4/nfc_arduino",
-      "language": "C++",
-      "stars": 0,
-      "pushed_at": "2026-12-04T07:47:23Z"
-    },
-    {
-      "name": "secure-lms-marketplace",
-      "description": null,
-      "url": "https://github.com/ahmed4k4/secure-lms-marketplace",
-      "language": "TypeScript",
-      "stars": 0,
-      "pushed_at": "2026-12-03T07:21:08Z"
     }
   ],
-  "commits_total": 216,
-  "pull_requests_opened": 10,
+  "commits_total": 219,
+  "pull_requests_opened": 12,
   "issues_opened": 0,
-  "commits_last_year": 235,
+  "commits_last_year": 238,
   "stale_fields": [],
-  "updated": "2026-12-08 01:58 UTC"
+  "updated": "2026-12-08 18:21 UTC"
 }
