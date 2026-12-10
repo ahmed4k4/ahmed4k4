@@ -6,8 +6,8 @@
   "forks": 0,
   "since": "2023",
   "languages": {
-    "Python": 4,
     "TypeScript": 11,
+    "Python": 4,
     "C++": 1,
     "JavaScript": 5,
     "HTML": 7,
@@ -18,12 +18,20 @@
   },
   "recent_repositories": [
     {
+      "name": "projects_instructions_Final",
+      "description": null,
+      "url": "https://github.com/ahmed4k4/projects_instructions_Final",
+      "language": "TypeScript",
+      "stars": 0,
+      "pushed_at": "2026-12-09T12:17:38Z"
+    },
+    {
       "name": "ahmed4k4",
       "description": null,
       "url": "https://github.com/ahmed4k4/ahmed4k4",
       "language": "Python",
       "stars": 0,
-      "pushed_at": "2026-12-08T18:21:42Z"
+      "pushed_at": "2026-12-09T11:18:16Z"
     },
     {
       "name": "PartSync-master",
@@ -56,20 +64,12 @@
       "language": "TypeScript",
       "stars": 0,
       "pushed_at": "2026-12-05T10:31:17Z"
-    },
-    {
-      "name": "jk-flipflop-0-99-counter",
-      "description": null,
-      "url": "https://github.com/ahmed4k4/jk-flipflop-0-99-counter",
-      "language": null,
-      "stars": 0,
-      "pushed_at": "2026-12-05T08:19:40Z"
     }
   ],
-  "commits_total": 219,
+  "commits_total": 220,
   "pull_requests_opened": 12,
   "issues_opened": 0,
-  "commits_last_year": 238,
+  "commits_last_year": 239,
   "stale_fields": [],
-  "updated": "2026-12-09 11:18 UTC"
+  "updated": "2026-12-10 02:59 UTC"
 }
