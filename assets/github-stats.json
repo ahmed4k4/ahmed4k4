@@ -1,16 +1,16 @@
 {
   "username": "ahmed4k4",
-  "public_repositories": 36,
+  "public_repositories": 39,
   "followers": 3,
   "stars": 0,
   "forks": 0,
   "since": "2023",
   "languages": {
+    "JavaScript": 6,
+    "HTML": 9,
     "Python": 4,
     "TypeScript": 11,
     "C++": 1,
-    "JavaScript": 5,
-    "HTML": 7,
     "CSS": 2,
     "PLpgSQL": 1,
     "C": 2,
@@ -18,12 +18,36 @@
   },
   "recent_repositories": [
     {
+      "name": "partsync",
+      "description": null,
+      "url": "https://github.com/ahmed4k4/partsync",
+      "language": "JavaScript",
+      "stars": 0,
+      "pushed_at": "2026-12-12T08:48:47Z"
+    },
+    {
+      "name": "Mostafa_Walid",
+      "description": null,
+      "url": "https://github.com/ahmed4k4/Mostafa_Walid",
+      "language": "HTML",
+      "stars": 0,
+      "pushed_at": "2026-12-12T08:30:52Z"
+    },
+    {
+      "name": "alhout-site",
+      "description": null,
+      "url": "https://github.com/ahmed4k4/alhout-site",
+      "language": "HTML",
+      "stars": 0,
+      "pushed_at": "2026-12-12T08:30:51Z"
+    },
+    {
       "name": "ahmed4k4",
       "description": null,
       "url": "https://github.com/ahmed4k4/ahmed4k4",
       "language": "Python",
       "stars": 0,
-      "pushed_at": "2026-12-10T22:38:59Z"
+      "pushed_at": "2026-12-11T15:02:47Z"
     },
     {
       "name": "projects_instructions_Final",
@@ -40,36 +64,12 @@
       "language": "TypeScript",
       "stars": 0,
       "pushed_at": "2026-12-08T15:04:07Z"
-    },
-    {
-      "name": "secure-lms-marketplace",
-      "description": null,
-      "url": "https://github.com/ahmed4k4/secure-lms-marketplace",
-      "language": "TypeScript",
-      "stars": 0,
-      "pushed_at": "2026-12-08T02:17:01Z"
-    },
-    {
-      "name": "retail-suite",
-      "description": null,
-      "url": "https://github.com/ahmed4k4/retail-suite",
-      "language": "TypeScript",
-      "stars": 0,
-      "pushed_at": "2026-12-05T10:31:17Z"
-    },
-    {
-      "name": "jk-flipflop-0-99-counter",
-      "description": null,
-      "url": "https://github.com/ahmed4k4/jk-flipflop-0-99-counter",
-      "language": null,
-      "stars": 0,
-      "pushed_at": "2026-12-05T08:19:40Z"
     }
   ],
-  "commits_total": 220,
+  "commits_total": 224,
   "pull_requests_opened": 12,
   "issues_opened": 0,
-  "commits_last_year": 239,
+  "commits_last_year": 243,
   "stale_fields": [],
-  "updated": "2026-12-11 15:02 UTC"
+  "updated": "2026-12-12 09:32 UTC"
 }
