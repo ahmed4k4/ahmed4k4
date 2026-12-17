@@ -6,10 +6,10 @@
   "forks": 0,
   "since": "2023",
   "languages": {
+    "TypeScript": 11,
     "Python": 5,
     "JavaScript": 6,
     "HTML": 9,
-    "TypeScript": 11,
     "C++": 1,
     "CSS": 2,
     "PLpgSQL": 1,
@@ -18,12 +18,20 @@
   },
   "recent_repositories": [
     {
+      "name": "portfolio",
+      "description": null,
+      "url": "https://github.com/ahmed4k4/portfolio",
+      "language": "TypeScript",
+      "stars": 0,
+      "pushed_at": "2026-12-17T15:49:22Z"
+    },
+    {
       "name": "ahmed4k4",
       "description": null,
       "url": "https://github.com/ahmed4k4/ahmed4k4",
       "language": "Python",
       "stars": 0,
-      "pushed_at": "2026-12-17T15:35:51Z"
+      "pushed_at": "2026-12-17T15:36:11Z"
     },
     {
       "name": "partsync",
@@ -56,20 +64,12 @@
       "language": "HTML",
       "stars": 0,
       "pushed_at": "2026-12-12T08:30:51Z"
-    },
-    {
-      "name": "projects_instructions_Final",
-      "description": null,
-      "url": "https://github.com/ahmed4k4/projects_instructions_Final",
-      "language": "TypeScript",
-      "stars": 0,
-      "pushed_at": "2026-12-09T12:17:38Z"
     }
   ],
-  "commits_total": 235,
+  "commits_total": 238,
   "pull_requests_opened": 12,
   "issues_opened": 0,
-  "commits_last_year": 255,
+  "commits_last_year": 257,
   "stale_fields": [],
-  "updated": "2026-12-17 15:36 UTC"
+  "updated": "2026-12-17 22:03 UTC"
 }
