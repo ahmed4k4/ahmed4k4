@@ -1,29 +1,28 @@
 {
   "username": "ahmed4k4",
-  "public_repositories": 40,
+  "public_repositories": 33,
   "followers": 3,
   "stars": 0,
   "forks": 0,
   "since": "2023",
   "languages": {
-    "JavaScript": 6,
-    "Python": 5,
-    "HTML": 9,
     "TypeScript": 11,
-    "C++": 1,
+    "Python": 4,
+    "HTML": 7,
     "CSS": 2,
+    "JavaScript": 4,
     "PLpgSQL": 1,
     "C": 2,
     "PHP": 2
   },
   "recent_repositories": [
     {
-      "name": "partsync",
+      "name": "portfolio",
       "description": null,
-      "url": "https://github.com/ahmed4k4/partsync",
-      "language": "JavaScript",
+      "url": "https://github.com/ahmed4k4/portfolio",
+      "language": "TypeScript",
       "stars": 0,
-      "pushed_at": "2026-12-17T09:16:56Z"
+      "pushed_at": "2026-12-02T14:52:36Z"
     },
     {
       "name": "ahmed4k4",
@@ -31,45 +30,45 @@
       "url": "https://github.com/ahmed4k4/ahmed4k4",
       "language": "Python",
       "stars": 0,
-      "pushed_at": "2026-12-17T05:49:52Z"
+      "pushed_at": "2026-12-02T01:44:38Z"
     },
     {
-      "name": "finger",
+      "name": "retail-suite",
       "description": null,
-      "url": "https://github.com/ahmed4k4/finger",
-      "language": "Python",
-      "stars": 0,
-      "pushed_at": "2026-12-12T14:01:32Z"
-    },
-    {
-      "name": "Mostafa_Walid",
-      "description": null,
-      "url": "https://github.com/ahmed4k4/Mostafa_Walid",
-      "language": "HTML",
-      "stars": 0,
-      "pushed_at": "2026-12-12T08:30:52Z"
-    },
-    {
-      "name": "alhout-site",
-      "description": null,
-      "url": "https://github.com/ahmed4k4/alhout-site",
-      "language": "HTML",
-      "stars": 0,
-      "pushed_at": "2026-12-12T08:30:51Z"
-    },
-    {
-      "name": "projects_instructions_Final",
-      "description": null,
-      "url": "https://github.com/ahmed4k4/projects_instructions_Final",
+      "url": "https://github.com/ahmed4k4/retail-suite",
       "language": "TypeScript",
       "stars": 0,
-      "pushed_at": "2026-12-09T12:17:38Z"
+      "pushed_at": "2026-12-01T04:59:48Z"
+    },
+    {
+      "name": "biggest-erp",
+      "description": null,
+      "url": "https://github.com/ahmed4k4/biggest-erp",
+      "language": "TypeScript",
+      "stars": 0,
+      "pushed_at": "2026-12-01T03:23:30Z"
+    },
+    {
+      "name": "secure-lms-marketplace",
+      "description": null,
+      "url": "https://github.com/ahmed4k4/secure-lms-marketplace",
+      "language": "TypeScript",
+      "stars": 0,
+      "pushed_at": "2026-12-01T00:39:30Z"
+    },
+    {
+      "name": "biggest-branches-page",
+      "description": null,
+      "url": "https://github.com/ahmed4k4/biggest-branches-page",
+      "language": "HTML",
+      "stars": 0,
+      "pushed_at": "2026-11-30T16:58:22Z"
     }
   ],
-  "commits_total": 235,
-  "pull_requests_opened": 12,
+  "commits_total": 196,
+  "pull_requests_opened": 4,
   "issues_opened": 0,
-  "commits_last_year": 254,
+  "commits_last_year": 215,
   "stale_fields": [],
-  "updated": "2026-12-17 12:59 UTC"
+  "updated": "2026-12-02 15:07 UTC"
 }

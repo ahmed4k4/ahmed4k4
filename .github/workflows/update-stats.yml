@@ -42,6 +42,12 @@ jobs:
         run: python scripts/generate_stats.py
 
       - name: Commit refreshed files
+        env:
+          # The commit AUTHOR is you (so GitHub counts it in your contribution graph);
+          # the COMMITTER stays github-actions[bot]. The email MUST be a verified email on your GitHub account
+          # (Settings -> Emails). Override via repo variable CONTRIBUTOR_EMAIL / CONTRIBUTOR_NAME if needed.
+          AUTHOR_NAME: ${{ vars.CONTRIBUTOR_NAME || github.repository_owner }}
+          AUTHOR_EMAIL: ${{ vars.CONTRIBUTOR_EMAIL || 'ahmed4k4@yahoo.com' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -49,7 +55,7 @@ jobs:
           if git diff --staged --quiet; then
             echo "Nothing changed."
           else
-            git commit -m "chore: refresh GitHub profile metrics"
+            git commit --author="${AUTHOR_NAME} <${AUTHOR_EMAIL}>" -m "chore: refresh GitHub profile metrics"
             for attempt in 1 2 3; do
               git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push && break
               echo "push attempt ${attempt} failed, retrying"; sleep 5
