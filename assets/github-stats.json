@@ -6,9 +6,9 @@
   "forks": 0,
   "since": "2023",
   "languages": {
+    "JavaScript": 6,
     "Python": 5,
     "TypeScript": 11,
-    "JavaScript": 6,
     "HTML": 9,
     "C++": 1,
     "CSS": 2,
@@ -18,12 +18,20 @@
   },
   "recent_repositories": [
     {
+      "name": "partsync",
+      "description": null,
+      "url": "https://github.com/ahmed4k4/partsync",
+      "language": "JavaScript",
+      "stars": 0,
+      "pushed_at": "2026-12-19T09:03:49Z"
+    },
+    {
       "name": "ahmed4k4",
       "description": null,
       "url": "https://github.com/ahmed4k4/ahmed4k4",
       "language": "Python",
       "stars": 0,
-      "pushed_at": "2026-12-18T21:57:49Z"
+      "pushed_at": "2026-12-19T05:08:51Z"
     },
     {
       "name": "portfolio",
@@ -32,14 +40,6 @@
       "language": "TypeScript",
       "stars": 0,
       "pushed_at": "2026-12-17T15:49:22Z"
-    },
-    {
-      "name": "partsync",
-      "description": null,
-      "url": "https://github.com/ahmed4k4/partsync",
-      "language": "JavaScript",
-      "stars": 0,
-      "pushed_at": "2026-12-17T09:16:56Z"
     },
     {
       "name": "finger",
@@ -66,10 +66,10 @@
       "pushed_at": "2026-12-12T08:30:51Z"
     }
   ],
-  "commits_total": 242,
+  "commits_total": 246,
   "pull_requests_opened": 12,
   "issues_opened": 0,
-  "commits_last_year": 261,
+  "commits_last_year": 265,
   "stale_fields": [],
-  "updated": "2026-12-19 05:08 UTC"
+  "updated": "2026-12-19 12:01 UTC"
 }
