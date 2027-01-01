@@ -6,8 +6,8 @@
   "forks": 0,
   "since": "2023",
   "languages": {
-    "Python": 5,
     "JavaScript": 6,
+    "Python": 5,
     "TypeScript": 11,
     "HTML": 9,
     "C++": 1,
@@ -18,20 +18,20 @@
   },
   "recent_repositories": [
     {
-      "name": "ahmed4k4",
-      "description": null,
-      "url": "https://github.com/ahmed4k4/ahmed4k4",
-      "language": "Python",
-      "stars": 0,
-      "pushed_at": "2026-12-31T23:35:38Z"
-    },
-    {
       "name": "partsync",
       "description": null,
       "url": "https://github.com/ahmed4k4/partsync",
       "language": "JavaScript",
       "stars": 0,
-      "pushed_at": "2026-12-31T10:10:01Z"
+      "pushed_at": "2027-01-01T10:40:19Z"
+    },
+    {
+      "name": "ahmed4k4",
+      "description": null,
+      "url": "https://github.com/ahmed4k4/ahmed4k4",
+      "language": "Python",
+      "stars": 0,
+      "pushed_at": "2027-01-01T06:50:51Z"
     },
     {
       "name": "portfolio",
@@ -66,10 +66,10 @@
       "pushed_at": "2026-12-12T08:30:51Z"
     }
   ],
-  "commits_total": 294,
+  "commits_total": 297,
   "pull_requests_opened": 12,
   "issues_opened": 0,
-  "commits_last_year": 313,
+  "commits_last_year": 316,
   "stale_fields": [],
-  "updated": "2027-01-01 06:50 UTC"
+  "updated": "2027-01-01 19:50 UTC"
 }
